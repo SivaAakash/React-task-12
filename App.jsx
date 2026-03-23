@@ -1,34 +1,23 @@
-import './App.css'
-import Counter from './Counter';
-import FormHandling from './formhandling';
-import Home from './Home.jsx';
-import { BrowserRouter, Routes, Route} from 'react-router-dom'
-import About from './about.jsx';
-import Logins from './Logins.jsx'
-import Navbar from './Navbar.jsx'
-import ButtonTailWind from './ButtonTailWind.jsx';
-import Style from './style.jsx';
-import CondStyleTail from './CondStyleTail.jsx';
-
-import TextFieldMUI from '../MUI/TextFieldMUI.jsx';
-import { Box } from '@mui/material';
-import AppBarMUI from '../MUI/AppBarMUI.jsx';
-import CustButtonMUI from '../MUI/CustButtonMUI.jsx';
-
+import React,{useState} from "react";
 
 function App() {
   
-  return (
-    <>
-    
-    <task1/>
-   
-    </>
-    
-    
-    
+  const [task,setTask] = useState('');
+  const [tasks,setTasks] = useState([]);
+
+  function handleClick() {
+    setTasks([...task,task]);
+    console.log(tasks);
+  }
+  return(
+    <div>
+      <h1>TO Do list</h1>
+      <input type='text' placeholder='Enter task' onChange={(e)=>setTask(e.target.value)}/>
+      <button onclick={handleClick}>Add</button>
+      <ul>{tasks.map((item)=><li>{item}</li>)}</ul>
+    </div>
   )
-    
 }
 
 export default App;
+
